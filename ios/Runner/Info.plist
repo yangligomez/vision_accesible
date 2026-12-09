@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Visión AI usa el micrófono para escuchar tus comandos de voz.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Visión AI usa el reconocimiento de voz para entender lo que dices.</string>
 </dict>
 </plist>
