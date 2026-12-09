@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
+import 'comandos.dart';
+
 void main() {
   runApp(const VisionAI());
 }
@@ -220,67 +222,11 @@ class _AsistenteState extends State<Asistente>
   // INTERPRETAR LOS COMANDOS DE VOZ
 
   Future<void> procesarComando(String comando) async {
-    String orden = comando.toLowerCase();
-
-    orden = orden
-        .replaceAll('á', 'a')
-        .replaceAll('é', 'e')
-        .replaceAll('í', 'i')
-        .replaceAll('ó', 'o')
-        .replaceAll('ú', 'u');
-
-    String resultado;
-
-    if (orden.contains('hola')) {
-      resultado = 'Hola, soy Visión AI. ¿En qué puedo ayudarte?';
-    } else if (orden.contains('hora')) {
-      final ahora = DateTime.now();
-
-      resultado =
-          'Son las ${ahora.hour} horas '
-          'y ${ahora.minute} minutos.';
-    } else if (orden.contains('fecha') || orden.contains('que dia')) {
-      final ahora = DateTime.now();
-
-      const meses = [
-        'enero',
-        'febrero',
-        'marzo',
-        'abril',
-        'mayo',
-        'junio',
-        'julio',
-        'agosto',
-        'septiembre',
-        'octubre',
-        'noviembre',
-        'diciembre',
-      ];
-
-      resultado =
-          'Hoy es ${ahora.day} de '
-          '${meses[ahora.month - 1]} '
-          'del año ${ahora.year}.';
-    } else if (orden.contains('quien eres')) {
-      resultado =
-          'Soy Visión AI, un asistente diseñado '
-          'para facilitar la accesibilidad visual.';
-    } else if (orden.contains('lee') || orden.contains('leer')) {
-      resultado = texto.text.trim().isEmpty
-          ? 'No hay ningún texto para leer.'
-          : texto.text;
-    } else if (orden.contains('gracias')) {
-      resultado = 'Con mucho gusto. Estoy aquí para ayudarte.';
-    } else if (orden.contains('ayuda')) {
-      resultado =
-          'Puedes preguntarme la hora, la fecha, '
-          'quién soy o pedirme que lea un texto.';
-    } else {
-      resultado =
-          'Escuché: $comando. '
-          'Todavía no tengo una respuesta programada '
-          'para esa solicitud.';
-    }
+    final resultado = responderComando(
+      comando,
+      ahora: DateTime.now(),
+      textoParaLeer: texto.text,
+    );
 
     await hablar(resultado);
   }
